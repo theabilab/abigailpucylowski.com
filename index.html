@@ -23,6 +23,7 @@
       <a href="#programs">Programs</a>
       <a href="#hgs">Girls STEM</a>
       <a href="#robotics">Robotics</a>
+      <a href="books.html">Bookshelf</a>
       <a href="#about">About</a>
       <a href="#recognition">Recognition</a>
       <a href="#contact">Contact</a>
@@ -218,6 +219,13 @@ S ≤ 40  →  danger</pre>
           <figure><img src="assets/robotics-competition.jpg" alt="Abi in safety glasses at a FIRST Robotics competition, wearing a lanyard full of team buttons" loading="lazy"></figure>
         </div>
       </div>
+      <h4 class="sub mono">In the shop &amp; at competition</h4>
+      <div class="shop">
+        <figure class="tall"><img src="assets/robotics-shop-saw.jpg" alt="Wingspan team members cutting aluminum framing with a power saw in the robotics shop, wearing safety glasses" loading="lazy"><figcaption>Cutting aluminum framing in the shop, safety glasses on.</figcaption></figure>
+        <figure class="tall"><img src="assets/robotics-shop-part.jpg" alt="Abi and a teammate in safety glasses holding a finished aluminum robot part beside a workbench full of tools" loading="lazy"><figcaption>Showing off a finished aluminum part at the workbench.</figcaption></figure>
+        <figure class="wide"><img src="assets/robotics-team-table.jpg" alt="Abi with Wingspan teammates at the team table in front of the Wingspan FIRST Robotics banner" loading="lazy"><figcaption>With teammates at the Wingspan table.</figcaption></figure>
+        <figure class="wide"><img src="assets/robotics-team-stands.jpg" alt="Wingspan team members cheering in the stands holding up 7431 number signs" loading="lazy"><figcaption>Cheering on 7431 from the stands.</figcaption></figure>
+      </div>
       <h4 class="sub mono">CAD work in Onshape</h4>
       <div class="gallery g-3">
         <figure><img src="assets/cad-keychain.jpg" alt="Onshape model of a 3D-printable keychain with raised lettering" loading="lazy"><figcaption>3D-printable keychain: sketch, extrude, shell and hole features.</figcaption></figure>
@@ -276,6 +284,7 @@ S ≤ 40  →  danger</pre>
         <a class="btn" href="https://www.linkedin.com/in/abi-pucylowski/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/theabilab" target="_blank" rel="noopener">GitHub</a>
         <a class="btn ghost" href="https://huggingface.co/spaces/SafeEats/KWK_lesson_11_edited" target="_blank" rel="noopener">Safe Eats demo</a>
+        <a class="btn ghost" href="books.html">My bookshelf</a>
       </div>
     </section>
   </main>
@@ -286,7 +295,7 @@ S ≤ 40  →  danger</pre>
   <script>
     const lb = document.getElementById('lightbox');
     const lbImg = lb.querySelector('img');
-    document.querySelectorAll('.cert, .gallery img').forEach(el => {
+    document.querySelectorAll('.cert, .gallery img, .shop img').forEach(el => {
       el.addEventListener('click', () => {
         const img = el.tagName === 'IMG' ? el : el.querySelector('img');
         lbImg.src = el.dataset.full || img.src;

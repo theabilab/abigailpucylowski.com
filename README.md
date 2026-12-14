@@ -13,6 +13,7 @@ Personal portfolio of **Abigail “Abi” Pucylowski**: projects in hardware, AI
 - **Programs**: Kode With Klossy Data Science (2024) and AI & Machine Learning (2025), The Stanford Daily Summer Tech Workshop (2025), MIT Beaver Works Summer Institute Microelectronics (2026), and the invitation-based MIT BWSI FORGE Generative AI course (current).
 - **Homeschool Girls STEM**: the program I founded to support and encourage homeschooled girls in STEM.
 - **FIRST Robotics**: Safety Captain for Wingspan, FRC Team 7431, plus CAD work in Onshape.
+- **Bookshelf** (`books.html`): books Abi has learned from and books she reads for fun, displayed on a wooden bookshelf.
 - **Recognition**: certificates from MIT BWSI, IEEE SSCS, Kode With Klossy and The Stanford Daily.
 
 ## How it’s built
@@ -23,6 +24,7 @@ A plain static site with no build step, hosted free on **GitHub Pages**.
 | --- | --- |
 | `index.html` | All page content |
 | `styles.css` | Layout, colors and fonts (Fraunces, Inter, JetBrains Mono from Google Fonts) |
+| `books.html` / `books.css` | The bookshelf page. Covers load from Open Library by ISBN; if one is missing, a designed cover shows instead |
 | `assets/` | Project photos, diagrams and certificate images |
 | `CNAME` | Tells GitHub Pages to serve the site at `abigailpucylowski.com` |
 
