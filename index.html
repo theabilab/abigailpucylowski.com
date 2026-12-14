@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abigail Pucylowski · Projects in hardware, AI and data</title>
+  <meta name="description" content="Portfolio of Abigail (Abi) Pucylowski: CookSafe stove safety monitor (MIT Beaver Works, IEEE SSCS Arduino Contest finalist), Safe Eats AI chatbot, data journalism and more.">
+  <meta property="og:title" content="Abigail Pucylowski · Portfolio">
+  <meta property="og:description" content="Hardware, AI and data projects by Abi Pucylowski, Class of 2028.">
+  <meta property="og:image" content="https://abigailpucylowski.com/assets/cooksafe-hardware.jpg">
+  <meta property="og:url" content="https://abigailpucylowski.com/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top">abi<span>.</span>p</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#programs">Programs</a>
+      <a href="#hgs">Girls STEM</a>
+      <a href="#robotics">Robotics</a>
+      <a href="#about">About</a>
+      <a href="#recognition">Recognition</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow mono">Class of 2028 · Homeschool · FLVS Flex</p>
+        <h1>Abigail <em>“Abi”</em> Pucylowski</h1>
+        <p class="lede">I build things that sit where hardware, software and data meet: a stove monitor that knows when a kitchen has been left alone, a chatbot that juggles three dietary restrictions at once, and charts that help teens see what social media is doing to them.</p>
+        <ul class="tags">
+          <li>MIT Beaver Works ’26</li>
+          <li>IEEE SSCS Arduino finalist</li>
+          <li>Kode With Klossy scholar ×2</li>
+          <li>Founder, Homeschool Girls STEM</li>
+          <li>Wingspan FRC 7431 Safety Captain</li>
+          <li>Stanford Daily workshop</li>
+        </ul>
+        <div class="cta">
+          <a class="btn" href="#projects">See my work</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/abi-pucylowski/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/theabilab" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/pcb-3d.jpg" alt="3D render of the CookSafe printed circuit board with ESP32 headers, buzzer and push button">
+        <figcaption class="mono">CookSafe PCB · rev A</figcaption>
+      </figure>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <h2 class="section-title"><span class="mono">01</span> Projects</h2>
+
+      <!-- CookSafe -->
+      <article class="project feature">
+        <div class="project-head">
+          <p class="meta mono">MIT Beaver Works Summer Institute · Microelectronics · 2026</p>
+          <h3>CookSafe <span>A stove safety monitor</span></h3>
+          <p class="pull">How can a monitor tell the difference between a stove someone is watching and one that’s been left unattended?</p>
+          <p>Unattended cooking is the leading cause of U.S. home cooking fires. Our five-person team at MIT BWSI used <strong>temperature, time and motion</strong> to tackle it. I built the team’s entire app, designing the interface and writing all of the code, and helped design the physical parts in CAD.</p>
+          <p class="award">🏅 Finalist, high school category, 2026 IEEE Solid-State Circuits Society Arduino Contest</p>
+        </div>
+
+        <div class="gallery g-2">
+          <figure>
+            <img src="assets/cooksafe-hardware.jpg" alt="3D-printed CookSafe enclosure with exposed LED indicators, and the prototype installed beside a stove showing the MLX90614 sensor, PIR sensor and ESP32-CAM" loading="lazy">
+            <figcaption>The 3D-printed enclosure and our prototype installed on a stove: MLX90614 IR temperature sensor, PIR motion sensor and ESP32-CAM.</figcaption>
+          </figure>
+          <figure class="phone">
+            <img src="assets/cooksafe-app.jpg" alt="CookSafe app screen showing stove status, a safety score of 20, temperature 250°F, motion detected, and a red alarm indicator" loading="lazy">
+            <figcaption>The app I designed and wrote. Users can set a timer, check for motion and see the stove temperature. Here it reads 250°F, the safety score is 20 and the alarm is red.</figcaption>
+          </figure>
+        </div>
+
+        <div class="score">
+          <div>
+            <h4>How I calculated the safety score</h4>
+            <p>The score starts at <strong>100</strong> and falls as risk rises. Stove temperature and time the stove has been on each count for <strong>35%</strong> of the risk. Time since the last detected motion counts for the remaining <strong>30%</strong>. Our prototype flags anything at <strong>40 or below</strong> as dangerous.</p>
+            <pre class="formula mono">S = 100 − 100 · (0.35·R<sub>t</sub> + 0.35·R<sub>d</sub> + 0.30·R<sub>m</sub>)
+R<sub>t</sub> = (T − 100) / (240 − 100)   <i>temperature</i>
+R<sub>d</sub> = t<sub>stove</sub> / t<sub>max</sub>           <i>time on</i>
+R<sub>m</sub> = t<sub>motion</sub> / m<sub>max</sub>          <i>time since motion</i>
+S ≤ 40  →  danger</pre>
+          </div>
+          <figure>
+            <img src="assets/safety-score.jpg" alt="Slide showing the safety score code alongside the formula breakdown" loading="lazy">
+          </figure>
+        </div>
+
+        <div class="gallery g-3">
+          <figure><img src="assets/breadboard.jpg" alt="Breadboard wiring diagram of ESP32, LED, buzzer and PIR sensor" loading="lazy"><figcaption>Breadboard layout</figcaption></figure>
+          <figure><img src="assets/schematic.jpg" alt="KiCad schematic of the CookSafe board with ESP32, MLX90614, PIR, buzzer and USB-C power" loading="lazy"><figcaption>Board schematic</figcaption></figure>
+          <figure><img src="assets/prototype.jpg" alt="Early CookSafe breadboard prototype with sensors wired to a microcontroller" loading="lazy"><figcaption>First working prototype</figcaption></figure>
+        </div>
+      </article>
+
+      <div class="cards">
+        <!-- Safe Eats -->
+        <article class="project card">
+          <figure><img src="assets/safe-eats.jpg" alt="Safe Eats chatbot interface recommending a gluten-free, dairy-free restaurant in Seattle within a $20–30 budget" loading="lazy"></figure>
+          <p class="meta mono">Kode With Klossy · AI &amp; Machine Learning · Seattle, 2025</p>
+          <h3>Safe Eats</h3>
+          <p>With two teammates I built a chatbot on a large language model that finds nearby restaurants for people with <em>several</em> dietary restrictions at once. In this example a user asks for gluten-free and dairy-free options in Seattle within a $20–30 budget.</p>
+          <p class="next"><strong>Next question:</strong> how often does a chatbot get two restrictions right but miss a third? I want to learn how to design a fair test and find which kinds of requests lead to mistakes.</p>
+          <a class="link" href="https://huggingface.co/spaces/SafeEats/KWK_lesson_11_edited" target="_blank" rel="noopener">Try Safe Eats on Hugging Face →</a>
+        </article>
+
+        <!-- Stanford Daily -->
+        <article class="project card">
+          <figure class="wildfire"><img src="assets/wildfire-feature.jpg" alt="Abi’s Stanford Daily feature page titled ‘Wildfires a problem? Breathe easy at Stanford’" loading="lazy"></figure>
+          <p class="meta mono">The Stanford Daily · Summer Tech Workshop · 2025</p>
+          <h3>Wildfires &amp; the air at Stanford</h3>
+          <p>On a partial scholarship to The Stanford Daily’s summer workshop, I used data to explain how wildfires affect the air people breathe on campus. The editors featured my work in their summer exhibition.</p>
+          <a class="link" href="https://docs.google.com/presentation/d/1Ksz7YDhqrKIe18A7iol2_EDZlYr4zK1z/edit?slide=id.p1#slide=id.p1" target="_blank" rel="noopener">See the project →</a>
+          <a class="link" href="https://stanforddaily.com/2025/09/05/summer-workshop-exhibition-the-combined-future-of-technology-and-journalism/" target="_blank" rel="noopener">Stanford Daily exhibition →</a>
+        </article>
+
+        <!-- Tech Effect -->
+        <article class="project card">
+          <figure><img src="assets/tech-effect-chart.jpg" alt="Bar chart on The Tech Effect website comparing internalizing and externalizing mental health risk across four levels of daily social media use among U.S. teens" loading="lazy"></figure>
+          <p class="meta mono">Kode With Klossy · Data Science · 2024</p>
+          <h3>The Tech Effect</h3>
+          <p>Our team built a website on how social media affects youth mental health. I designed the charts, including this one comparing two types of mental health risk across four levels of daily social media use among U.S. teens, built with Looker Studio.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- Programs -->
+    <section id="programs" class="section">
+      <h2 class="section-title"><span class="mono">02</span> Programs</h2>
+      <p class="section-intro">Selective programs I’ve been accepted into, each one building on the last.</p>
+      <div class="programs">
+        <article class="program">
+          <img src="assets/cert-kwk-2024.jpg" alt="Kode With Klossy 2024 Data Science certificate" loading="lazy">
+          <div>
+            <p class="meta mono">Summer 2024 · Full scholarship</p>
+            <h3>Kode With Klossy <span>Data Science</span></h3>
+            <p>Learned data analysis and visualization, then designed the charts for our team’s website, <a href="#projects">The Tech Effect</a>, on how social media use affects teen mental health.</p>
+          </div>
+        </article>
+        <article class="program">
+          <img src="assets/cert-kwk-2025.jpg" alt="Kode With Klossy 2025 AI/ML certificate" loading="lazy">
+          <div>
+            <p class="meta mono">Summer 2025 · Seattle · Full scholarship</p>
+            <h3>Kode With Klossy <span>AI &amp; Machine Learning</span></h3>
+            <p>Selected a second time, for the AI and Machine Learning camp. With two teammates I built <a href="https://huggingface.co/spaces/SafeEats/KWK_lesson_11_edited" target="_blank" rel="noopener">Safe Eats</a>, an LLM chatbot that handles several dietary restrictions at once.</p>
+          </div>
+        </article>
+        <article class="program">
+          <img src="assets/cert-stanford-daily.jpg" alt="The Stanford Daily 2025 Summer Workshop certificate" loading="lazy">
+          <div>
+            <p class="meta mono">Summer 2025 · $1,950 partial scholarship</p>
+            <h3>The Stanford Daily <span>Summer Tech Workshop</span></h3>
+            <p>Joined The Stanford Daily’s technology and journalism program for high school students. My data-driven feature on wildfires and air quality at Stanford was shown in the paper’s <a href="https://stanforddaily.com/2025/09/05/summer-workshop-exhibition-the-combined-future-of-technology-and-journalism/" target="_blank" rel="noopener">summer exhibition</a>.</p>
+          </div>
+        </article>
+        <article class="program">
+          <img src="assets/cert-bwsi-microelectronics.jpg" alt="MIT Beaver Works Summer Institute Microelectronics certificate" loading="lazy">
+          <div>
+            <p class="meta mono">Summer 2026 · Completed August 2026</p>
+            <h3>MIT Beaver Works Summer Institute <span>Microelectronics</span></h3>
+            <p>Earned my place by passing two BWSI prerequisite courses as a sophomore: microelectronics and hardware development, and version control and UNIX. In the program our team built <a href="#projects">CookSafe</a>, which went on to be a finalist in the 2026 IEEE SSCS Arduino Contest.</p>
+          </div>
+        </article>
+        <article class="program highlight">
+          <div class="forge mono">FORGE<br><span>AI</span></div>
+          <div>
+            <p class="meta mono">Invited · Now enrolled</p>
+            <h3>MIT BWSI FORGE <span>Generative AI</span></h3>
+            <p>After the summer program, BWSI invited me to apply for the FORGE AI Challenge. I completed part of the course as my application, and after reviewing my work the program selected me for the full generative AI course, which I’m taking now.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Homeschool Girls STEM -->
+    <section id="hgs" class="section hgs">
+      <h2 class="section-title"><span class="mono">03</span> Homeschool Girls STEM</h2>
+      <div class="hgs-grid">
+        <div>
+          <p class="meta mono">Founder</p>
+          <p class="big">Homeschooled girls don’t have a school robotics club or a computer science class down the hall. I started Homeschool Girls STEM to give them a place to explore STEM together.</p>
+          <p>As a homeschooler myself, I found my way into engineering and AI through online courses, summer programs and my robotics team. Homeschool Girls STEM is my way of making that path easier for the girls coming after me, so they can find each other, try things hands-on, and see that this work is for them too.</p>
+        </div>
+        <ul class="hgs-points">
+          <li><strong>Community</strong>A group where homeschooled girls who like science, tech, engineering and math can meet and build together.</li>
+          <li><strong>Encouragement</strong>Showing younger girls the programs and paths that are open to them, from coding camps to MIT summer programs.</li>
+          <li><strong>Hands-on</strong>Exploring STEM by making things, the same way I learned.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FIRST Robotics -->
+    <section id="robotics" class="section">
+      <h2 class="section-title"><span class="mono">04</span> FIRST Robotics</h2>
+      <div class="robotics">
+        <div class="robotics-text">
+          <p class="meta mono">Wingspan · FIRST Robotics Competition Team 7431 · 3rd season</p>
+          <h3>Safety Captain &amp; CAD</h3>
+          <p class="big">This is my third year on our FIRST Robotics Competition team, and this season I’m serving as Wingspan’s <strong>Safety Captain</strong>.</p>
+          <p>As Safety Captain I keep the shop and the pits safe for everyone: making sure safety glasses are on, tools are used correctly, and the team follows safe practices while we build and compete. I work on both software and mechanical projects, and I design parts in <strong>CAD</strong> using Onshape, the same skills I used to help design the 3D-printed enclosure for CookSafe at MIT BWSI.</p>
+          <ul class="tags">
+            <li>Safety Captain</li><li>CAD · Onshape</li><li>Mechanical</li><li>Software</li>
+          </ul>
+        </div>
+        <div class="robotics-photos">
+          <figure><img src="assets/robotics-pits.jpg" alt="Abi in safety glasses in front of the Wingspan FIRST Robotics banner" loading="lazy"></figure>
+          <figure><img src="assets/robotics-competition.jpg" alt="Abi in safety glasses at a FIRST Robotics competition, wearing a lanyard full of team buttons" loading="lazy"></figure>
+        </div>
+      </div>
+      <h4 class="sub mono">CAD work in Onshape</h4>
+      <div class="gallery g-3">
+        <figure><img src="assets/cad-keychain.jpg" alt="Onshape model of a 3D-printable keychain with raised lettering" loading="lazy"><figcaption>3D-printable keychain: sketch, extrude, shell and hole features.</figcaption></figure>
+        <figure><img src="assets/cad-sketch.jpg" alt="Onshape assembly built from sketches and mirrored extrusions on multiple planes" loading="lazy"><figcaption>A multi-part model built from sketches on several planes.</figcaption></figure>
+        <figure><img src="assets/cad-character.jpg" alt="Onshape model of a small character figure wearing a party hat" loading="lazy"><figcaption>A character figure, modeled for 3D printing.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section about">
+      <h2 class="section-title"><span class="mono">05</span> About</h2>
+      <div class="about-grid">
+        <div>
+          <p class="big">I’m a homeschooled junior who learns best by building. As a sophomore I passed two MIT Beaver Works prerequisite courses, one in microelectronics and hardware development and one in version control and UNIX, which earned me a spot in the summer 2026 Microelectronics program.</p>
+          <p>After the summer, BWSI invited me to apply for the <strong>FORGE AI Challenge</strong>. I completed part of the course as my application and was selected for the full generative AI course, which I’m taking now.</p>
+          <p>At FLVS I’ve earned A’s in AP Computer Science A and Precalculus Honors, and this year I’m taking AP English Language and Composition and AP U.S. Government and Politics.</p>
+        </div>
+        <ul class="beyond">
+          <li><span class="mono">Founder</span><strong>Homeschool Girls STEM</strong>A place for homeschooled girls to explore STEM together. <a href="#hgs">Read more ↓</a></li>
+          <li><span class="mono">Safety Captain</span><strong>Wingspan, FRC Team 7431</strong>FIRST Robotics, third year, software, mechanical and CAD. <a href="#robotics">Read more ↓</a></li>
+          <li><span class="mono">Music</span><strong>Piano &amp; music theory</strong></li>
+          <li><span class="mono">Sport</span><strong>Space Coast Crew</strong>Rowing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Recognition -->
+    <section id="recognition" class="section">
+      <h2 class="section-title"><span class="mono">06</span> Recognition</h2>
+      <ol class="timeline">
+        <li><span class="mono">2024</span>Kode With Klossy Data Science, full scholarship</li>
+        <li><span class="mono">2025</span>Kode With Klossy AI &amp; ML, full scholarship</li>
+        <li><span class="mono">2025</span>The Stanford Daily Summer Tech Workshop, $1,950 partial scholarship</li>
+        <li><span class="mono">Mar 2026</span>MIT BWSI prerequisite: Microelectronics &amp; Hardware Development</li>
+        <li><span class="mono">Jun 2026</span>MIT BWSI prerequisite: Version Control &amp; UNIX</li>
+        <li><span class="mono">Aug 2026</span>MIT BWSI Microelectronics program, completed</li>
+        <li><span class="mono">2026</span>IEEE SSCS Arduino Contest, high school finalist</li>
+        <li><span class="mono">Now</span>Invited to MIT BWSI FORGE, selected for the generative AI course</li>
+      </ol>
+      <div class="certs">
+        <button class="cert" data-full="assets/cert-ieee-sscs.jpg"><img src="assets/cert-ieee-sscs.jpg" alt="IEEE SSCS Arduino Contest finalist certificate" loading="lazy"><span>IEEE SSCS Arduino finalist</span></button>
+        <button class="cert" data-full="assets/cert-bwsi-microelectronics.jpg"><img src="assets/cert-bwsi-microelectronics.jpg" alt="MIT Beaver Works Summer Institute Microelectronics certificate" loading="lazy"><span>MIT BWSI Microelectronics</span></button>
+        <button class="cert" data-full="assets/cert-bwsi-hardware.jpg"><img src="assets/cert-bwsi-hardware.jpg" alt="MIT BWSI prerequisite certificate for Microelectronics and Hardware Development" loading="lazy"><span>BWSI Hardware Development</span></button>
+        <button class="cert" data-full="assets/cert-bwsi-unix.jpg"><img src="assets/cert-bwsi-unix.jpg" alt="MIT BWSI prerequisite certificate for Version Control and UNIX" loading="lazy"><span>BWSI Version Control &amp; UNIX</span></button>
+        <button class="cert" data-full="assets/cert-stanford-daily.jpg"><img src="assets/cert-stanford-daily.jpg" alt="The Stanford Daily 2025 Summer Workshop certificate of completion" loading="lazy"><span>Stanford Daily Workshop</span></button>
+        <button class="cert" data-full="assets/cert-kwk-2025.jpg"><img src="assets/cert-kwk-2025.jpg" alt="Kode With Klossy 2025 AI/ML curriculum certificate" loading="lazy"><span>Kode With Klossy AI/ML</span></button>
+        <button class="cert" data-full="assets/cert-kwk-2024.jpg"><img src="assets/cert-kwk-2024.jpg" alt="Kode With Klossy 2024 Data Science curriculum certificate" loading="lazy"><span>Kode With Klossy Data Science</span></button>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact">
+      <h2>Let’s build something.</h2>
+      <p>I’m looking for research opportunities in AI evaluation, embedded systems and data. Connect with me on LinkedIn or find my code on GitHub.</p>
+      <div class="cta">
+        <a class="btn" href="https://www.linkedin.com/in/abi-pucylowski/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/theabilab" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://huggingface.co/spaces/SafeEats/KWK_lesson_11_edited" target="_blank" rel="noopener">Safe Eats demo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mono">© 2026 Abigail Pucylowski · abigailpucylowski.com</footer>
+
+  <dialog id="lightbox"><img alt=""><button aria-label="Close">×</button></dialog>
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('img');
+    document.querySelectorAll('.cert, .gallery img').forEach(el => {
+      el.addEventListener('click', () => {
+        const img = el.tagName === 'IMG' ? el : el.querySelector('img');
+        lbImg.src = el.dataset.full || img.src;
+        lbImg.alt = img.alt;
+        lb.showModal();
+      });
+    });
+    lb.addEventListener('click', () => lb.close());
+  </script>
+</body>
+</html>
