@@ -7,7 +7,7 @@ Personal portfolio of **Abigail “Abi” Pucylowski**: projects in hardware, AI
 ## What’s on the site
 
 - **CookSafe**: a stove safety monitor built at MIT Beaver Works Summer Institute (Microelectronics, 2026). It combines stove temperature, cooking time and time since last motion into one safety score. I built the whole app and helped design parts in CAD. Finalist, high school category, 2026 IEEE SSCS Arduino Contest.
-- **Safe Eats**: an LLM chatbot that finds restaurants for people with several dietary restrictions at once (Kode With Klossy AI & ML, 2025). [Try it on Hugging Face](https://huggingface.co/spaces/SafeEats/KWK_lesson_11_edited).
+- **Safe Eats**: an LLM chatbot that finds restaurants for people with up to seven dietary restrictions at once (Kode With Klossy AI & ML, 2025). [Try it on Hugging Face](https://huggingface.co/spaces/SafeEats/KWK_lesson_11_edited).
 - **Wildfires & the air at Stanford**: a data-driven feature from The Stanford Daily Summer Tech Workshop (2025), shown in the paper’s [summer exhibition](https://stanforddaily.com/2025/09/05/summer-workshop-exhibition-the-combined-future-of-technology-and-journalism/).
 - **The Tech Effect**: data visualizations on social media and teen mental health (Kode With Klossy Data Science, 2024).
 - **Programs**: Kode With Klossy Data Science (2024) and AI & Machine Learning (2025), The Stanford Daily Summer Tech Workshop (2025), MIT Beaver Works Summer Institute Microelectronics (2026), and the invitation-based MIT BWSI FORGE Generative AI course (current).
